@@ -422,12 +422,6 @@ summary of what you learned, not another question."""
                 messages=api_messages
             )
 
-            import sys
-            print(f"DEBUG CHAT: response.content types = "
-                  f"{[type(b).__name__ for b in response.content]}",
-                  file=sys.stderr)
-            print(f"DEBUG CHAT: response.content = {response.content}",
-                  file=sys.stderr)
             text_block = next(
                 (b for b in response.content if getattr(b, "type", None) == "text"),
                 None

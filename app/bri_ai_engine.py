@@ -121,12 +121,6 @@ def generate_report(subject, selected_leased, selected_active,
         max_tokens=4000,
         messages=[{"role": "user", "content": prompt}]
     )
-    import sys
-    print(f"DEBUG: message.content types = "
-          f"{[type(b).__name__ for b in message.content]}",
-          file=sys.stderr)
-    print(f"DEBUG: message.content = {message.content}",
-          file=sys.stderr)
     text_block = next(
         (b for b in message.content if getattr(b, "type", None) == "text"),
         None
