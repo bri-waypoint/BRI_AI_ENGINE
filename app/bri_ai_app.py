@@ -285,7 +285,7 @@ Keep it under 60 words."""
 
         message = client.messages.create(
             model=CLAUDE_MODEL,
-            max_tokens=150,
+            max_tokens=1024,
             messages=[{"role": "user", "content": prompt}]
         )
         text_block = next(
@@ -417,7 +417,7 @@ summary of what you learned, not another question."""
 
             response = client.messages.create(
                 model=CLAUDE_MODEL,
-                max_tokens=150,
+                max_tokens=1024,
                 system=system_prompt,
                 messages=api_messages
             )
