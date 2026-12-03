@@ -25,6 +25,7 @@ from config.database import (
 from config.prompt import build_analysis_prompt
 
 load_dotenv()
+CLAUDE_MODEL = os.getenv('CLAUDE_MODEL', 'claude-sonnet-5-5')
 
 def get_claude_api_key():
     """Get Claude API key from Streamlit secrets or environment."""
@@ -116,7 +117,7 @@ def generate_report(subject, selected_leased, selected_active,
     api_key = get_claude_api_key()
     client = anthropic.Anthropic(api_key=api_key)
     message = client.messages.create(
-        model="claude-sonnet-4-5",
+        model=CLAUDE_MODEL,
         max_tokens=4000,
         messages=[{"role": "user", "content": prompt}]
     )

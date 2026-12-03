@@ -100,12 +100,10 @@ def send_sms(message):
     if not SEND_SMS:
         return
     try:
-        gateway = SMS_GATEWAYS.get(YOUR_CARRIER, 'vtext.com')
-        sms_email = f"{YOUR_PHONE_NUMBER}@{gateway}"
         msg = MIMEText(message)
         msg['Subject'] = 'BRI Vault Update'
         msg['From'] = GMAIL_ADDRESS
-        msg['To'] = sms_email
+        msg['To'] = os.getenv('SMS_TO_ADDRESS', '2088670377@tmomail.net')
         with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
             smtp.login(GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
             smtp.send_message(msg)

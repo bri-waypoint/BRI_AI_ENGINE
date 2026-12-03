@@ -66,7 +66,7 @@ def send_sms(message):
             return False
         msg = MIMEText(message)
         msg['From'] = 'markflory1@gmail.com'
-        msg['To'] = '2088670377@vtext.com'
+        msg['To'] = os.getenv('SMS_TO_ADDRESS', '2088670377@tmomail.net')
         msg['Subject'] = ''
         with smtplib.SMTP_SSL('smtp.gmail.com', 465) as server:
             server.login('markflory1@gmail.com', gmail_password)

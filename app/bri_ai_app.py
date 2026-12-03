@@ -14,6 +14,10 @@ from datetime import datetime
 import folium
 from streamlit_folium import st_folium
 import anthropic
+from dotenv import load_dotenv
+
+load_dotenv()
+CLAUDE_MODEL = os.getenv('CLAUDE_MODEL', 'claude-sonnet-5-5')
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
 root_dir = os.path.dirname(current_dir)
@@ -280,7 +284,7 @@ colleague, not a form. Do not use bullet points.
 Keep it under 60 words."""
 
         message = client.messages.create(
-            model="claude-sonnet-4-6",
+            model=CLAUDE_MODEL,
             max_tokens=150,
             messages=[{"role": "user", "content": prompt}]
         )
@@ -408,7 +412,7 @@ summary of what you learned, not another question."""
             ]
 
             response = client.messages.create(
-                model="claude-sonnet-4-6",
+                model=CLAUDE_MODEL,
                 max_tokens=150,
                 system=system_prompt,
                 messages=api_messages
