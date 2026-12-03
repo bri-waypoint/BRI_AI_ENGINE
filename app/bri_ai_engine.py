@@ -121,7 +121,11 @@ def generate_report(subject, selected_leased, selected_active,
         max_tokens=4000,
         messages=[{"role": "user", "content": prompt}]
     )
-    analysis = message.content[0].text
+    text_block = next(
+        (b for b in message.content if getattr(b, "type", None) == "text"),
+        None
+    )
+    analysis = text_block.text if text_block else ""
 
     total_leased = len(selected_leased)
     total_active = len(selected_active)

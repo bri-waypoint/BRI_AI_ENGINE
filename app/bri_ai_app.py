@@ -288,7 +288,11 @@ Keep it under 60 words."""
             max_tokens=150,
             messages=[{"role": "user", "content": prompt}]
         )
-        return message.content[0].text
+        text_block = next(
+            (b for b in message.content if getattr(b, "type", None) == "text"),
+            None
+        )
+        return text_block.text if text_block else ""
 
     except Exception as e:
         beds = subject.get('bedrooms', '?')
@@ -418,7 +422,11 @@ summary of what you learned, not another question."""
                 messages=api_messages
             )
 
-            assistant_reply = response.content[0].text
+            text_block = next(
+                (b for b in response.content if getattr(b, "type", None) == "text"),
+                None
+            )
+            assistant_reply = text_block.text if text_block else ""
             chat_history.append({
                 "role": "assistant",
                 "content": assistant_reply
