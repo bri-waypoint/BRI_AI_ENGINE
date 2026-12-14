@@ -1062,6 +1062,21 @@ def run_comp_selection_and_report(
                     use_rentcast=use_rentcast,
                     property_types=selected_property_types
                 )
+                st.info("DEBUG: Search internals")
+                st.write({
+                    "subject_passed": subject,
+                    "property_types_passed": selected_property_types,
+                    "use_rentcast": use_rentcast,
+                    "total_leased_returned": len(comp_result.get('leased', [])),
+                    "total_active_returned": len(comp_result.get('active', [])),
+                    "confidence": comp_result.get('confidence'),
+                    "round_stopped": comp_result.get('round_stopped'),
+                    "radius_used": comp_result.get('radius_used'),
+                    "vault_leased_count": comp_result.get('vault_leased_count'),
+                    "rentcast_leased_count": comp_result.get('rentcast_leased_count'),
+                })
+                st.write("First 5 leased comps returned:")
+                st.write(comp_result.get('leased', [])[:5])
                 st.session_state[
                     f"comp_result_{tab_key}"
                 ] = comp_result
