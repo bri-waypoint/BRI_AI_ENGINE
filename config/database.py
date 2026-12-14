@@ -711,9 +711,39 @@ def run_comp_search(subject, use_rentcast=True, property_types=None):
                   f"stopping search")
             break
 
-    # Sort by distance then recency
+    # Sort by similarity score (beds/baths/sqft + distance), then recency
     def sort_key(p):
+        # Bedroom match
+        try:
+            bed_diff = abs(float(p.get('bedrooms') or 0) -
+                           float(subject_beds or 0))
+            bed_penalty = bed_diff * 10
+        except (TypeError, ValueError):
+            bed_penalty = 10
+
+        # Bathroom match
+        try:
+            bath_diff = abs(float(p.get('bathrooms') or 0) -
+                            float(subject_baths or 0))
+            bath_penalty = bath_diff * 5
+        except (TypeError, ValueError):
+            bath_penalty = 2.5
+
+        # SqFt proximity (as % of subject)
+        try:
+            prop_sqft = float(p.get('living_area') or 0)
+            if subject_sqft and float(subject_sqft) > 0 and prop_sqft > 0:
+                sqft_pct = abs(prop_sqft - float(subject_sqft)) / float(subject_sqft)
+                sqft_penalty = sqft_pct * 20
+            else:
+                sqft_penalty = 2  # neutral if unknown
+        except (TypeError, ValueError):
+            sqft_penalty = 2
+
+        # Distance
         dist = float(p.get('distance_miles') or 99)
+
+        # Recency for tiebreaker
         date_str = str(p.get('last_seen_date', '2000-01-01') or
                        '2000-01-01')
         try:
@@ -721,7 +751,10 @@ def run_comp_search(subject, use_rentcast=True, property_types=None):
             days_ago = (datetime.now() - date_val).days
         except Exception:
             days_ago = 9999
-        return (dist, days_ago)
+
+        # Lower total score = better match
+        total_score = bed_penalty + bath_penalty + sqft_penalty + dist
+        return (total_score, days_ago)
 
     final_leased.sort(key=sort_key)
     final_active.sort(key=sort_key)
